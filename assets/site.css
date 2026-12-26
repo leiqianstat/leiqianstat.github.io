@@ -121,20 +121,37 @@ nav { gap: clamp(20px, 2.55vw, 39px); }
 nav a, .tools button { color: var(--ink); }
 nav a {
   position: relative;
-  padding-block: 10px;
+  margin-inline: -10px;
+  padding: 7px 10px;
+  border-radius: 9px;
   font-weight: 520;
   font-size: 1.075rem;
   white-space: nowrap;
 }
 nav a[aria-current] { color: var(--blue); font-weight: 650; }
+nav a:focus-visible, nav a:active { background: var(--wash); }
+@media (hover: hover) {
+  nav a:hover {
+    color: var(--blue);
+    background: light-dark(#f3efe6, var(--wash));
+  }
+}
 nav a[aria-current]::after {
   content: "";
   position: absolute;
-  bottom: 3px;
-  left: 2px;
-  right: 2px;
+  pointer-events: none;
+  bottom: -2px;
+  left: 12px;
+  width: calc(var(--underline-width, 100%) - 24px);
   height: 2px;
+  border-radius: 2px;
   background: var(--blue);
+  transform: translateX(var(--underline-x, 0px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav a[aria-current]::after {
+    transition: transform .22s cubic-bezier(.22, .8, .3, 1), width .22s ease-out;
+  }
 }
 nav .icon { width: .86em; height: .86em; vertical-align: -.02em; stroke-width: 2; }
 .tools { gap: 2px; margin-right: -10px; }
@@ -441,6 +458,8 @@ body:has(dialog[open]) { overflow: hidden; }
     align-items: stretch;
     gap: 2px;
   }
+  nav a { padding-block: 10px; }
+  nav a[aria-current] { background: var(--wash); }
   nav a[aria-current]::after { display: none; }
   .intro { grid-template-columns: 1fr 32%; column-gap: 26px; }
   .identity h1 { font-size: 2.8rem; }

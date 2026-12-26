@@ -34,6 +34,20 @@ async function run() {
 
     await inspect('desktop', 1440);
     assert.equal(await page.locator('.brand img, .brand svg, #education').count(), 0);
+    async function checkUnderline(target) {
+      await page.waitForFunction(selector => {
+        const current = document.querySelector('#nav [aria-current]');
+        const line = getComputedStyle(current, '::after');
+        const link = document.querySelector(selector).getBoundingClientRect();
+        const left = current.getBoundingClientRect().left + parseFloat(line.left) + new DOMMatrix(line.transform).m41;
+        return Math.abs(left + parseFloat(line.width) / 2 - (link.left + link.width / 2)) < 1.5;
+      }, target);
+    }
+    await page.hover('#nav a[href*="publications"]');
+    await checkUnderline('#nav a[href*="publications"]');
+    await page.hover('.brand');
+    await checkUnderline('#nav [aria-current]');
+    assert.equal(await page.innerText('#nav [aria-current]'), 'About');
     await page.click('#theme');
     assert.equal(await page.getAttribute('#theme', 'aria-pressed'), 'true');
     await inspect('dark', 1024);

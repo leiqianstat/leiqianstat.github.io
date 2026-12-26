@@ -15,10 +15,33 @@ theme.onclick = () => {
   syncTheme();
 };
 
+const nav = $('#nav');
+const current = $('a[aria-current]', nav);
+if (current) {
+  // Move the existing underline, not the link or its current-page state.
+  let hovered;
+  function alignUnderline() {
+    const target = hovered || $('a:focus-visible', nav) || current;
+    current.style.setProperty('--underline-x', (target.offsetLeft - current.offsetLeft) + 'px');
+    current.style.setProperty('--underline-width', target === current ? '100%' : target.offsetWidth + 'px');
+  }
+  for (const link of all('a', nav)) {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      hovered = link;
+      alignUnderline();
+    });
+  }
+  nav.addEventListener('pointerleave', () => { hovered = null; alignUnderline(); });
+  nav.addEventListener('focusin', () => { hovered = null; alignUnderline(); });
+  nav.addEventListener('focusout', alignUnderline);
+  new ResizeObserver(alignUnderline).observe(nav);
+}
+
 const toggle = $('#toggle');
 function menu(open) {
   toggle.setAttribute('aria-expanded', open);
-  $('#nav').classList.toggle('open', open);
+  nav.classList.toggle('open', open);
 }
 toggle.onclick = () => menu(toggle.getAttribute('aria-expanded') !== 'true');
 document.addEventListener('click', event => {
