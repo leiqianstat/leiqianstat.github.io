@@ -4,7 +4,7 @@
   <div class="wrap intro">
     <div class="identity">
       <h1>{{ site.name }}{% if site.get('chinese_name') %} <span lang="zh">{{ site.chinese_name }}</span>{% endif %}</h1>
-      <p class="tagline">{{ site.tagline }}</p>
+      {% if site.get('tagline') %}<p class="tagline">{{ site.tagline }}</p>{% endif %}
     </div>
     <div class="bio">
       {{ site.bio|md }}
