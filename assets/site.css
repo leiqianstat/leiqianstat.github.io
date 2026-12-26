@@ -32,7 +32,7 @@
   --ink: light-dark(#151e2d, #f0f3fc);
   --text: light-dark(#303946, #d4ddeb);
   --muted: light-dark(#536072, #acbad2);
-  --blue: light-dark(#204ba8, #a4c1ff);
+  --blue: light-dark(#1766a8, #a4c1ff);
   --accent: light-dark(#143577, #c7daff);
   --line: light-dark(#d5d8dc, #38465d);
   --plot: light-dark(#315aba, #8aaeff);
@@ -245,7 +245,7 @@ nav .icon { width: .86em; height: .86em; vertical-align: -.02em; stroke-width: 2
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--plot);
+  background: var(--blue);
 }
 .timeline li:not(:last-child)::after {
   position: absolute;
