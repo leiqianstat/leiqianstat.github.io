@@ -1,4 +1,4 @@
-# 日常编辑：只改冒号右边或缩进的文字。链接写成 [显示文字](网址)。
+# Profile and contact links
 name: Lei Qian
 chinese_name: 钱磊
 tagline: Chasing Statistics.
@@ -8,7 +8,7 @@ email: lqian@sas.upenn.edu
 scholar: https://scholar.google.com/citations?user=dx-lcZ4AAAAJ
 github: https://github.com/leiqianstat
 
-# 两段之间留一个空行。个人简介也用于搜索引擎摘要。
+# Markdown. Separate paragraphs with a blank line.
 bio: |
   I am a Ph.D. student in the [Applied Mathematics and Computational Science (AMCS)](https://amcs.upenn.edu/) program at the [University of Pennsylvania](https://www.upenn.edu/), advised by [Yong Chen](https://dbei.med.upenn.edu/staff/yong_chen/).
 
@@ -20,7 +20,7 @@ interests: Diffusion models, Generative AI, High-dimensional Statistics, and Mac
 quote: 知我者，谓我心忧；不知我者，谓我何求。
 source: 《黍离》
 
-# 首页显示最近 3 条，完整列表自动按日期倒序排列。新增时复制两行即可。
+# The homepage shows the three most recent announcements.
 news:
   - date: 2026-07-04
     text: "Summer conference plans: [ICML](https://icml.cc/Conferences/2026) in Seoul (July 6–11), [JCSDS](https://jcsds2026.scimeeting.cn/en/web/) in Guiyang (July 11–13), and [JSM](https://ww2.amstat.org/meetings/jsm/2026/) in Boston (August 1–6)."
@@ -43,5 +43,5 @@ teaching:
     school: Peking University
     level: Undergraduate
 
-# 原站的 Google Analytics，仅在正式域名生效。留空即可关闭。
+# Google Analytics measurement ID. Leave blank to disable.
 analytics: G-KPS10PB5GK

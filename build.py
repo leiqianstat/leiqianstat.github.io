@@ -1,6 +1,7 @@
 """Generate a double-clickable preview, or clean URLs with --production."""
 import argparse
 from datetime import date, datetime, timezone
+import os
 from pathlib import Path
 import re
 import shutil
@@ -16,8 +17,10 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "_site"
-DOMAIN = (ROOT / "CNAME").read_text().strip()
-BASE = "https://" + DOMAIN
+CNAME = ROOT / "CNAME"
+OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER")
+DOMAIN = CNAME.read_text().strip() if CNAME.is_file() else ""
+BASE = "https://" + DOMAIN if DOMAIN else (f"https://{OWNER}.github.io" if OWNER else "http://localhost")
 VIEWS = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
                     undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
 VIEWS.filters["md"] = lambda s: Markup(markdown.markdown(s, extensions=["extra", "sane_lists"]))
@@ -108,9 +111,12 @@ def build(production):
         shutil.rmtree(OUT)
     OUT.mkdir()
     (OUT / ".nojekyll").touch()
-    shutil.copy(ROOT / "CNAME", OUT)
-    for folder in ("fonts", "figures", "pdf"):
+    if DOMAIN:
+        shutil.copy(CNAME, OUT)
+    for folder in ("fonts", "pdf"):
         shutil.copytree(ROOT / "assets" / folder, OUT / "assets" / folder)
+    if (ROOT / "assets/figures").is_dir():
+        shutil.copytree(ROOT / "assets/figures", OUT / "assets/figures")
     (OUT / "assets/img").mkdir()
     for asset in ("site.css", "site.js", "research.js", "penn-tab.png", "img/" + site["photo"]):
         shutil.copy(ROOT / "assets" / asset, OUT / "assets" / asset)

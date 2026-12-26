@@ -6,7 +6,10 @@ from xml.etree import ElementTree as ET
 
 root = Path(__file__).resolve().parents[1] / "_site"
 files = {f.relative_to(root).as_posix() for f in root.rglob("*") if f.is_file()}
-assert {"index.html", "CNAME", ".nojekyll", "assets/pdf/CV.pdf", "404.html"} <= files
+assert {"index.html", ".nojekyll", "assets/pdf/CV.pdf", "404.html"} <= files
+domain = root.parent / "CNAME"
+if domain.is_file() and domain.read_text().strip():
+    assert (root / "CNAME").read_text().strip() == domain.read_text().strip()
 for filename in ("feed.xml", "sitemap.xml"):
     ET.parse(root / filename)
 

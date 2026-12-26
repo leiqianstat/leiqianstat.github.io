@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="{{ link('assets/site.css') }}">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}</script>
   <script defer src="{{ link('assets/site.js') }}"></script>
-  {% if production and site.analytics %}
+  {% if production and site.get('analytics') %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics }}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

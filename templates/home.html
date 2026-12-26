@@ -3,16 +3,16 @@
 <div class="hero">
   <div class="wrap intro">
     <div class="identity">
-      <h1>{{ site.name }} <span lang="zh">{{ site.chinese_name }}</span></h1>
+      <h1>{{ site.name }}{% if site.get('chinese_name') %} <span lang="zh">{{ site.chinese_name }}</span>{% endif %}</h1>
       <p class="tagline">{{ site.tagline }}</p>
     </div>
     <div class="bio">
       {{ site.bio|md }}
       <p><strong>Research interests:</strong><br>{{ site.interests }}</p>
-      {% if site.quote %}<blockquote lang="zh">{{ site.quote }} <cite>— {{ site.source }}</cite></blockquote>{% endif %}
+      {% if site.get('quote') %}<blockquote lang="zh">{{ site.quote }} <cite>— {{ site.source }}</cite></blockquote>{% endif %}
     </div>
     <aside class="profile" aria-label="Contact">
-      <img class="portrait" src="{{ link('assets/img/' + site.photo) }}" alt="{{ site.name }} at graduation" width="800" height="1002" fetchpriority="high">
+      <img class="portrait" src="{{ link('assets/img/' + site.photo) }}" alt="{{ site.name }}" width="800" height="1002" fetchpriority="high">
       <div class="contacts">
         <strong>{{ site.affiliation }}</strong>
         <a href="mailto:{{ site.email }}" title="{{ site.email }}">{{ icon('mail') }} <span class="address">{{ site.email }}</span><span class="short">Email</span></a>

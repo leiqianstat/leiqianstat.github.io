@@ -3,7 +3,6 @@ _site/
 .idea
 .venv/
 __pycache__/
-assets/rendercv/rendercv_output/*.typ
 node_modules/
 output/playwright/
 test-results/

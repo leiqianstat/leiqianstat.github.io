@@ -1,65 +1,86 @@
-# Lei Qian · [lei-qian.com](https://lei-qian.com)
+# Academic homepage
 
-## 平时改哪里？
+A static website for researchers, built with Python and Jinja. A single BibTeX file powers the selected papers on the homepage, the searchable publication list, and the citations readers can copy. The research page pairs papers with interactive examples that run in the browser.
 
-| 想改什么 | 打开这个文件 |
-| --- | --- |
-| 自我介绍（含教育经历）、邮箱、研究兴趣、动态、教学 | [content/home.yml](content/home.yml) |
-| 论文、研究主题、作者、录用状态、摘要、链接 | [content/papers.bib](content/papers.bib) |
-| 简历 | 用同名文件替换 [assets/pdf/CV.pdf](assets/pdf/CV.pdf) |
-| 照片 | 放到 [assets/img](assets/img)，再改 `home.yml` 里的 `photo` 文件名 |
-| 博客 | 在 [content/posts](content/posts) 里复制一篇 Markdown，用 `年-月-日-英文标题.md` 命名 |
+[Live site](https://lei-qian.com/) · [Research demos](https://lei-qian.com/research/) · [Publications](https://lei-qian.com/publications/)
 
-在 GitHub 上点开文件，点铅笔就能改。**不用改网页代码，也不用编辑 `_site`。** 改动合并到 `master` 后，Actions 中的 **Deploy site** 会检查链接，再更新 `gh-pages`。自定义域名由 [CNAME](CNAME) 指定。
+## Preview locally
 
-### 加一条动态
+Use Python 3.12. [Download the source](https://github.com/leiqianstat/leiqianstat.github.io/archive/refs/heads/master.zip) or clone this repository, then run these commands from the project root:
 
-在 `home.yml` 的 `news:` 下加两行，缩进照抄。日期新的排在前面，首页显示最近 3 条，News 页保留全部。
-
-```yaml
-  - date: 2026-05-01
-    text: "Our paper [Likelihood Matching for Diffusion Models](https://proceedings.mlr.press/v306/qian26h.html) was accepted at **ICML 2026**!"
-```
-
-简介用普通 Markdown 写。换段时空一行，段首保留两个空格。`[文字](网址)` 是链接，`**文字**` 是加粗。
-
-### 加一篇论文
-
-把 BibTeX 直接粘贴到 `papers.bib`。每篇要有独立的引用键以及 `title`、`author` 和 `year`。同一年按文件里的顺序显示。按需加下列字段，不要忘记字段之间的英文逗号：
-
-- `selected = {true}`：同时出现在首页；删除此行就只在 Publications 页显示。
-- `topic = {Generative Models}`：填一个主要研究方向。现有方向还有 `Causal Inference`、`Industrial Statistics`。写新名称会自动新增分组；不填则归入 `Other Papers`。**By year** 和 **By topic** 用同一份论文列表，组内按年份倒序。
-- `abbr = {ICML}`：会议或期刊简称。`note = {Major revision}`：修稿等状态；状态变化时记得修改。
-- `pdf = {文件名.pdf}`：PDF 放到 [assets/pdf](assets/pdf)，也可以填完整网址。
-- `arxiv = {2508.03636}`、`doi`、`url`、`code`、`abstract`：提供哪个就显示哪个。
-- 可选插图：在 [assets/figures](assets/figures) 放一张与引用键同名的 SVG，例如 `qian2026LM.svg`。没有插图时排版自动铺满。
-- 可选互动演示：只有想关联 Research 页已有示例时才加 `demo`。可用值是 `diffusion`、`confounding` 或 `monitoring`。普通新论文不需要这一行。`topic` 和 `demo` 都不会出现在读者复制的 BibTeX 里。
-
-### 发博客
-
-示例文章默认是草稿。写好正文并把 `draft: true` 改为 `draft: false` 后，导航会自动出现 Blog。支持 Markdown、代码块和 MathJax 的 `$$...$$` 公式。草稿不进网站，但源文件在公开仓库中仍然可见。
-
-## 如何在本地预览？
-
-已生成的预览：双击 `_site/index.html`。在 Windows 上，修改内容后双击 `preview.cmd` 即可重新生成并打开，不会上传。
-
-新电脑首次使用时，在仓库目录安装一次依赖（Python 3.12）：
-
-```powershell
+```sh
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python build.py
 ```
 
-也可以手动运行 `.\.venv\Scripts\python.exe build.py`，然后打开 `_site/index.html`。macOS / Linux 使用 `.venv/bin/python build.py`。本地预览不会加载 Google Analytics。
+On Windows, use `.venv\Scripts\activate.bat` in Command Prompt instead of `source .venv/bin/activate`. After setup, [preview.cmd](preview.cmd) builds and opens the site in one step.
 
-<details>
-<summary>维护网站样式或部署时才需要</summary>
+Open `_site/index.html` in a browser. No web server is required. Run `python build.py` after each edit; the build replaces `_site/`.
 
-- [templates](templates) 是 Jinja 模板；[assets/site.css](assets/site.css) 管外观；[assets/site.js](assets/site.js) 管搜索、深色模式和论文按钮。
-- [Research](templates/research.html) 上的图是教学示意，使用 [research.js](assets/research.js) 中的高斯混合分布和模拟数据，不是论文的实证结果。修改主页或论文列表不需要改这个脚本。
-- [build.py](build.py) 生成静态 HTML。默认使用可双击的相对路径；`python build.py --production` 生成正式网址。两者都可以运行 `python test/check_site.py` 检查站内链接。重新生成会覆盖 `_site`。
-- [部署配置](.github/workflows/deploy.yml) 保留原有 GitHub Pages 发布分支。原来的 RenderCV 和 Google Scholar 数据更新是独立任务，分别维护 `_data/cv.yml` 和 `_data/citations.yml`，不会替换访客下载的 `CV.pdf`。
-- 之前的 al-folio 模板可在版本历史中查看。本站现在不需要 Jekyll、Ruby、Docker 或 npm 构建。浏览器测试单独使用 Playwright。
-- 英文字体 Newsreader 和 Source Sans 3 来自 Fontsource；中文签名沿用志莽行书子集。授权文件见 [assets/fonts](assets/fonts)。
+## Make it your own
 
-</details>
+| Content | Source |
+| --- | --- |
+| Name, affiliation, contact links, biography, news and teaching | [content/home.yml](content/home.yml) |
+| Publications and research topics | [content/papers.bib](content/papers.bib) |
+| Portrait, tab icon and CV | [assets/img/](assets/img/), [assets/penn-tab.png](assets/penn-tab.png) and [assets/pdf/CV.pdf](assets/pdf/CV.pdf) |
+| Research examples | [templates/research.html](templates/research.html) and [assets/research.js](assets/research.js) |
+| Typography, colors and layout | [assets/site.css](assets/site.css) and [templates/](templates/) |
+
+The biography and news entries accept Markdown. The homepage shows the three newest announcements. The Chinese name and quotation are optional.
+
+Before publishing a copy, replace the personal content and institutional icon, remove unused PDFs and figures, and clear the `analytics` field or supply your own Google Analytics ID. Analytics runs only in production builds.
+
+### Add a paper
+
+Add a BibTeX entry with a unique key, title, authors and year. This example shows how the existing `qian2026LM` entry connects a paper to its interactive illustration:
+
+```bibtex
+@inproceedings{qian2026LM,
+  title     = {Likelihood Matching for Diffusion Models},
+  author    = {Lei Qian and Wu Su and Yanqi Huang and Song Xi Chen},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/qian26h.html},
+  abbr      = {ICML},
+  topic     = {Generative Models},
+  selected  = {true},
+  demo      = {diffusion}
+}
+```
+
+- `selected` adds the paper to the homepage. The full list can be grouped by year or by `topic`. A new topic creates a new group automatically.
+- `pdf` accepts a URL or a filename in [assets/pdf/](assets/pdf/). Add `abstract`, `arxiv`, `doi` or `code` to expose those resources.
+- To show a thumbnail, put an SVG named after the citation key in `assets/figures/`, such as `qian2026LM.svg`.
+- `demo` links to a section ID on the research page. Omit it for papers without an interactive example. Site-specific fields are excluded from the exported citation.
+
+### Publish a post
+
+Create `content/posts/YYYY-MM-DD-slug.md` with a YAML header followed by Markdown:
+
+```markdown
+---
+title: Reading a control chart
+description: How smoothing affects the first alarm.
+---
+
+A control chart tracks a process over time.
+```
+
+The Blog link appears when the first post is published. Set `draft: true` to exclude a post from the site and Atom feed. Draft files remain visible in a public repository.
+
+## Deploy to GitHub Pages
+
+The production build uses root-relative URLs. Use a user site named `<username>.github.io` or a custom domain served at the root.
+
+1. For a default GitHub Pages address, remove `CNAME`. For a custom domain, replace its contents with your hostname and [configure DNS and Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+2. Run [Deploy site](.github/workflows/deploy.yml) from **Actions** on `main` or `master`. The workflow builds the site, checks internal links and publishes the output to `gh-pages`.
+3. In **Settings → Pages**, choose **Deploy from a branch**, then `gh-pages` and `/(root)`. Subsequent pushes that change site content or code trigger the workflow automatically.
+
+To check a production build locally, run `python build.py --production` followed by `python test/check_site.py`. The [browser checks](.github/workflows/visual-regression.yml) exercise navigation, publication filters, research demos and mobile layouts.
+
+## License
+
+The site code is distributed under the [MIT License](LICENSE). Bundled fonts have their own [licenses](assets/fonts/). Use your own photographs, documents and branding when adapting the site.
