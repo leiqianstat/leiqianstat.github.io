@@ -3,25 +3,26 @@
 import os
 import sys
 import yaml
+from urllib.parse import parse_qs, urlparse
 from datetime import datetime
 from scholarly import scholarly
 
 
 def load_scholar_user_id() -> str:
     """Load the Google Scholar user ID from the configuration file."""
-    config_file = "_data/socials.yml"
+    config_file = "content/home.yml"
     if not os.path.exists(config_file):
         print(
             f"Configuration file {config_file} not found. Please ensure the file exists and contains your Google Scholar user ID."
         )
         sys.exit(1)
     try:
-        with open(config_file, "r") as f:
+        with open(config_file, "r", encoding="utf-8") as f:
             config = yaml.safe_load(f)
-        scholar_user_id = config.get("scholar_userid")
+        scholar_user_id = parse_qs(urlparse(config["scholar"]).query).get("user", [""])[0]
         if not scholar_user_id:
             print(
-                "No 'scholar_userid' found in the configuration file. Please add 'scholar_userid' to _data/socials.yml."
+                "Check the Google Scholar profile URL in content/home.yml."
             )
             sys.exit(1)
         return scholar_user_id
@@ -42,6 +43,7 @@ def get_scholar_citations() -> None:
     today = datetime.now().strftime("%Y-%m-%d")
 
     # Check if the output file was already updated today
+    existing_data = None
     if os.path.exists(OUTPUT_FILE):
         try:
             with open(OUTPUT_FILE, "r") as f:

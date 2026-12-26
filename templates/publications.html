@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="section-head">
+  <h1>Publications</h1>
+  <a href="{{ site.scholar }}">{{ icon("scholar") }} Google Scholar {{ icon('out') }}</a>
+</div>
+<div class="paper-tools">
+  <div class="grouping" role="group" aria-label="Group publications">
+    <button type="button" data-group="year" aria-pressed="true">By year</button>
+    <button type="button" data-group="topic" aria-pressed="false">By topic</button>
+  </div>
+  <label class="search-field paper-filter">
+    {{ icon('search') }}<input type="search" id="filter" aria-label="Filter publications" placeholder="Title, author, topic, venue, year">
+  </label>
+</div>
+<div id="paper-list">
+{% for year, group in papers|groupby('year')|reverse %}
+<section class="paper-group">
+  <h2>{{ year }}</h2>
+  {% for p in group %}{% include "paper.html" %}{% endfor %}
+</section>
+{% endfor %}
+</div>
+<p id="no-papers" role="status" hidden>No matching publications. Try another keyword.</p>
+{% endblock %}

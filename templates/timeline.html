@@ -1,0 +1,8 @@
+<ol class="timeline">
+  {% for item in news %}
+  <li id="{{ item.anchor }}">
+    <time datetime="{{ item.date }}">{{ item.date.strftime('%b %d, %Y') }}</time>
+    <div>{{ item.text|md }}</div>
+  </li>
+  {% endfor %}
+</ol>

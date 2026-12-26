@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Two functional variables with a common latent cause</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#315aba"/>
+    </marker>
+    <path id="a" d="M-33 4C-20 4-19-20-8-20S1 19 13 19 22-2 33-2"/>
+    <path id="b" d="M-33 0C-23 0-22 18-11 18S-2-15 10-15 22 7 33 7"/>
+  </defs>
+  <g fill="none" stroke="#315aba" stroke-width="3.3" marker-end="url(#arrow)">
+    <path d="M111 129H206"/>
+    <path d="M130 40Q80 40 63 73M190 40Q240 40 257 73" stroke-dasharray="8 6"/>
+  </g>
+  <circle cx="160" cy="40" r="22" fill="none" stroke="#d9572c" stroke-width="2.6" stroke-dasharray="6 4"/>
+  <circle cx="160" cy="40" r="12" fill="#d9572c"/>
+  <g fill="none" stroke="#315aba" stroke-width="3" stroke-linecap="round">
+    <g transform="translate(58 129)">
+      <circle r="46"/>
+      <use href="#a" y="-10" opacity=".42"/>
+      <use href="#a" y="10" opacity=".42"/>
+      <use href="#a" stroke-width="4.5"/>
+    </g>
+    <g transform="translate(262 129)">
+      <circle r="46"/>
+      <use href="#b" y="-10" opacity=".42"/>
+      <use href="#b" y="10" opacity=".42"/>
+      <use href="#b" stroke-width="4.5"/>
+    </g>
+  </g>
+</svg>

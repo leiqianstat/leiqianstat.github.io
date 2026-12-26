@@ -1,0 +1,80 @@
+{% macro icon(id) -%}
+<svg class="icon" aria-hidden="true"><use href="#{{ id }}"/></svg>
+{%- endmacro %}
+{% set nav = [('About', ''), ('Research', 'research/'), ('Publications', 'publications/'), ('Teaching', 'teaching/'), ('News', 'news/')] %}
+{% if posts %}{% set nav = nav + [('Blog', 'blog/')] %}{% endif %}
+{% set cv = 'assets/pdf/CV.pdf' %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if path %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ site.bio|md|striptags|truncate(220) }}">
+  <link rel="canonical" href="{{ base }}/{{ path }}">
+  <link rel="alternate" type="application/atom+xml" href="{{ link('feed.xml') }}" title="{{ site.name }}">
+  <link rel="icon" href="{{ link('assets/penn-tab.png') }}" type="image/png" sizes="64x64">
+  <meta property="og:title" content="{{ site.name }} · {{ title }}">
+  <meta property="og:image" content="{{ base }}/assets/img/{{ site.photo }}">
+  <link rel="stylesheet" href="{{ link('assets/site.css') }}">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}</script>
+  <script defer src="{{ link('assets/site.js') }}"></script>
+  {% if production and site.analytics %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', {{ site.analytics|tojson }});
+  </script>
+  {% endif %}
+</head>
+<body id="top">
+  {% include "icons.svg" %}
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="brand" href="{{ link('') }}">{{ site.name }}</a>
+      <nav id="nav" aria-label="Main">
+        {% for label, url in nav %}
+        <a href="{{ link(url) }}"{% if title == label or (url == 'blog/' and path.startswith('blog/')) %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+        <a href="{{ link(cv) }}" aria-label="CV (PDF)">CV {{ icon('out') }}</a>
+      </nav>
+      <div class="tools">
+        <button id="find" aria-label="Search" aria-keyshortcuts="Control+k Meta+k" title="Search (Ctrl K)">{{ icon('search') }}</button>
+        <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">{{ icon('moon') }}{{ icon('sun') }}</button>
+        <button id="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false">{{ icon('menu') }}{{ icon('close') }}</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="{{ 'wrap subpage' if path else 'home' }}">
+    {% block main %}{% endblock %}
+  </main>
+  <footer class="wrap footer">
+    <span>© {{ year }} {{ site.name }}</span>
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <a href="#top">Back to top {{ icon('up') }}</a>
+  </footer>
+  <dialog id="search-dialog" aria-label="Search this site">
+    <div class="search-field">
+      {{ icon('search') }}<input id="query" type="search" aria-label="Search this site" placeholder="Search this site" autofocus>
+      <button aria-label="Close search">{{ icon('close') }}</button>
+    </div>
+    <div class="results">
+      {% for label, url in nav %}
+      <a href="{{ link(url) }}"{% if label == 'Teaching' %} data-keywords="{{ site.teaching|map(attribute='course')|join(' ') }}"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      <a href="{{ link(cv) }}">CV · PDF</a>
+      {% for p in papers %}
+      <a href="{{ link('publications/#' + p.ID) }}" data-keywords="{{ p.topic }} {{ p.author }} {{ p.get('abbr','') }} {{ p.year }}"><small>{{ p.topic }} · {{ p.year }}</small>{{ p.title }}</a>
+      {% endfor %}
+      {% for item in posts %}<a href="{{ link(item.path) }}"><small>Blog</small>{{ item.title }}</a>{% endfor %}
+      <a href="mailto:{{ site.email }}">Email · {{ site.email }}</a>
+      <a href="{{ site.scholar }}">Google Scholar</a>
+      <a href="{{ site.github }}">GitHub</a>
+      <p hidden role="status">No matches. Try a name or keyword.</p>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,4 +1,5 @@
-nbconvert
-pyyaml
-rendercv[full]
-scholarly
+Jinja2==3.1.6
+Markdown==3.11.5
+PyYAML==6.0.5
+bibtexparser==1.4.4
+python-frontmatter==1.3.0

@@ -1,0 +1,44 @@
+{% set pdf = p.get('pdf', '') %}
+{% set arxiv = 'https://arxiv.org/abs/' + p.arxiv if p.get('arxiv') else '' %}
+{% set doi = 'https://doi.org/' + p.doi if p.get('doi') else '' %}
+{% set source = p.get('html') or p.get('url') or doi or arxiv %}
+{% set venue = p.get('booktitle') or p.get('journal') or p.get('publisher', '') %}
+<article class="paper" id="{{ p.ID }}" data-venue="{{ venue }}" data-year="{{ p.year }}" data-topic="{{ p.topic }}">
+  {% if p.image %}
+  <img class="figure" src="{{ link(p.image) }}" width="180" height="112" loading="lazy" alt="">
+  {% endif %}
+  <div class="paper-body">
+    <div class="venue">
+      {% if p.get('note') %}<strong>{{ p.note }} · </strong>{% endif %}
+      <span title="{{ venue }}">{{ p.get('abbr') or venue or 'Preprint' }} {{ p.year }}</span>
+    </div>
+    <h3>{% if source %}<a href="{{ link(source) }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+    <p class="authors">
+      {% for a in p.authors -%}
+        {% if a == site.name %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{{ ", " if not loop.last }}
+      {%- endfor %}
+    </p>
+    {% if path and venue %}<p class="venue-name">{{ venue }}</p>{% endif %}
+    <div class="resources">
+      {% if pdf %}<a href="{{ link(pdf if '://' in pdf else 'assets/pdf/' + pdf) }}">{{ icon('file') }} PDF</a>{% endif %}
+      {% if arxiv %}<a href="{{ arxiv }}">arXiv {{ icon('out') }}</a>{% endif %}
+      {% if doi %}<a href="{{ doi }}">DOI {{ icon('out') }}</a>{% endif %}
+      {% if source and source not in (arxiv, doi) %}
+      <a class="source" href="{{ link(source) }}">{{ 'Proceedings' if p.get('booktitle') else 'Article' }} {{ icon('out') }}</a>
+      {% endif %}
+      {% if p.get('code') %}<a href="{{ p.code }}">{{ icon('github') }} Code</a>{% endif %}
+      {% if p.get('demo') %}<a class="demo-link" href="{{ link('research/#' + p.demo) }}">Demo {{ icon('arrow') }}</a>{% endif %}
+      {% if p.get('abstract') %}
+      <button aria-expanded="false" aria-controls="abstract-{{ p.ID }}">Abstract {{ icon('down') }}</button>
+      {% endif %}
+      <button aria-expanded="false" aria-controls="bib-{{ p.ID }}">BibTeX {{ icon('down') }}</button>
+    </div>
+    {% if p.get('abstract') %}
+    <p class="panel" id="abstract-{{ p.ID }}" hidden>{{ p.abstract }}</p>
+    {% endif %}
+    <div class="panel" id="bib-{{ p.ID }}" hidden>
+      <button class="copy">{{ icon('copy') }} <span aria-live="polite">Copy BibTeX</span></button>
+      <pre>{{ p.citation }}</pre>
+    </div>
+  </div>
+</article>

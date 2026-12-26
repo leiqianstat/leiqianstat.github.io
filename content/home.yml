@@ -1,0 +1,47 @@
+# 日常编辑：只改冒号右边或缩进的文字。链接写成 [显示文字](网址)。
+name: Lei Qian
+chinese_name: 钱磊
+tagline: Chasing Statistics.
+photo: person-800.webp
+affiliation: University of Pennsylvania
+email: lqian@sas.upenn.edu
+scholar: https://scholar.google.com/citations?user=dx-lcZ4AAAAJ
+github: https://github.com/leiqianstat
+
+# 两段之间留一个空行。个人简介也用于搜索引擎摘要。
+bio: |
+  I am a Ph.D. student in the [Applied Mathematics and Computational Science (AMCS)](https://amcs.upenn.edu/) program at the [University of Pennsylvania](https://www.upenn.edu/), advised by [Yong Chen](https://dbei.med.upenn.edu/staff/yong_chen/).
+
+  Previously, I received an M.S. in Data Science from the [Center for Data Science](https://www.ds.pku.edu.cn/), [Academy for Advanced Interdisciplinary Studies](http://www.aais.pku.edu.cn/), [Peking University](https://www.pku.edu.cn/) (PKU), where I was supervised by [Song Xi Chen](https://www.songxichen.com/) and [Yumou Qiu](https://yumou.org/). Prior to that, I received a B.S. in Statistics from the [School of Statistics](http://stat.ecnu.edu.cn/), [East China Normal University](https://www.ecnu.edu.cn/) (ECNU), advised by [Dongdong Xiang](https://faculty.ecnu.edu.cn/_s35/xdd/main.psp). I also worked closely with [Jingsi Ming](https://faculty.ecnu.edu.cn/_s35/mjs/main.psp).
+
+  Feel free to contact me if you would like to have a chat!
+
+interests: Diffusion models, Generative AI, High-dimensional Statistics, and Machine learning.
+quote: 知我者，谓我心忧；不知我者，谓我何求。
+source: 《黍离》
+
+# 首页显示最近 3 条，完整列表自动按日期倒序排列。新增时复制两行即可。
+news:
+  - date: 2026-07-04
+    text: "Summer conference plans: [ICML](https://icml.cc/Conferences/2026) in Seoul (July 6–11), [JCSDS](https://jcsds2026.scimeeting.cn/en/web/) in Guiyang (July 11–13), and [JSM](https://ww2.amstat.org/meetings/jsm/2026/) in Boston (August 1–6)."
+  - date: 2026-05-01
+    text: "Our paper [Likelihood Matching for Diffusion Models](https://proceedings.mlr.press/v306/qian26h.html) was accepted at **ICML 2026**!"
+  - date: 2026-03-12
+    text: "I accepted an offer to join the **AMCS Ph.D. program** at the University of Pennsylvania in Fall 2026."
+  - date: 2023-08-07
+    text: "Our paper [An EWMA chart for high dimensional process with multi-class out-of-control information via random forest learning](https://doi.org/10.1080/16843703.2023.2244213) was published online."
+
+teaching:
+  - course: Mathematical Statistics
+    term: Spring 2025
+    role: Teaching Assistant
+    school: Peking University
+    level: Undergraduate
+  - course: Probability Theory
+    term: Fall 2024
+    role: Teaching Assistant
+    school: Peking University
+    level: Undergraduate
+
+# 原站的 Google Analytics，仅在正式域名生效。留空即可关闭。
+analytics: G-KPS10PB5GK

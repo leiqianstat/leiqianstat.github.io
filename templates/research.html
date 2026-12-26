@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% macro related(key) %}
+  {% for paper in papers if paper.get("demo") == key %}
+  <a class="related" href="{{ link('publications/#' + paper.ID) }}">
+    {{ paper.title }} {{ icon("arrow") }}
+  </a>
+  {% endfor %}
+{% endmacro %}
+{% block main %}
+<div class="section-head">
+  <h1>Research</h1>
+  <a href="{{ link('publications/') }}">All publications {{ icon('arrow') }}</a>
+</div>
+<div class="research-index">
+  <a href="#diffusion">Generative Models</a>
+  <a href="#confounding">Causal Inference</a>
+  <a href="#monitoring">Industrial Statistics</a>
+</div>
+<section class="experiment" id="diffusion" aria-labelledby="diffusion-title">
+  <div>
+    <h2 id="diffusion-title">How does noise erase structure?</h2>
+    <p>The blue surface shows a mixture of two Gaussian distributions. As noise replaces the signal, the two peaks in the orange cross-section merge. Diffusion models learn to reverse this process.</p>
+    <p>In our work, we model each reverse step by matching its conditional mean and covariance.</p>
+    {{ related('diffusion') }}
+  </div>
+  <figure>
+    <svg viewBox="0 0 520 280" id="density" role="img" aria-label="Density of a two-component Gaussian mixture at the selected noise level. The orange curve is a slice through the center."></svg>
+    <figcaption>
+      <label class="slider">Noise level <input type="range" min="0" max="100" value="12" id="noise"><output for="noise">12%</output></label>
+      <button id="reverse" type="button">Play in reverse</button>
+    </figcaption>
+  </figure>
+</section>
+<section class="experiment" id="confounding" aria-labelledby="confounding-title">
+  <div>
+    <h2 id="confounding-title">Can a trend change direction?</h2>
+    <p>In this simulation, increasing the exposure by one unit raises the outcome by 0.65 in both groups. But group membership affects both exposure and outcome. Pooling the groups can reverse the apparent trend.</p>
+    <p>Adjust for group to compare observations within each group. Our paper studies a harder case, where the confounders vary over space and time.</p>
+    {{ related('confounding') }}
+  </div>
+  <figure>
+    <svg viewBox="0 0 520 250" id="scatter" role="img" aria-label="Two simulated groups, showing the pooled regression or parallel lines adjusted for group."></svg>
+    <figcaption>
+      <label><input type="checkbox" id="adjust"> Adjust for group</label>
+      <output for="adjust" id="slope"></output>
+      <button id="resample" type="button">Resample</button>
+    </figcaption>
+  </figure>
+</section>
+<section class="experiment" id="monitoring" aria-labelledby="monitoring-title">
+  <div>
+    <h2 id="monitoring-title">How soon can we detect a change?</h2>
+    <p>At step 37, a simulated production process shifts. The pale line shows the estimated probability that the process is in control. Its exponentially weighted moving average (EWMA) appears in blue.</p>
+    <p>More weight on the latest observation can mean faster detection or a false alarm. The orange dot marks the first time the EWMA falls below 0.65.</p>
+    {{ related('monitoring') }}
+  </div>
+  <figure>
+    <svg viewBox="0 0 520 250" id="chart" role="img" aria-label="Simulated in-control probabilities, their moving average, and a lower control limit at 0.65."></svg>
+    <figcaption>
+      <label class="slider">Weight <input type="range" min="5" max="100" value="25" step="5" id="weight"><output for="weight">25%</output></label>
+      <output id="alarm" for="weight"></output>
+      <button id="redraw" type="button">Resample</button>
+    </figcaption>
+  </figure>
+</section>
+<script defer src="{{ link('assets/research.js') }}"></script>
+{% endblock %}
