@@ -35,6 +35,8 @@
   --muted: light-dark(#536072, #acbad2);
   --blue: light-dark(#1766a8, #a4c1ff);
   --accent: light-dark(#143577, #c7daff);
+  --link-hover: light-dark(#ad5900, #ffb547);
+  --link-underline: #f8a400;
   --line: light-dark(#d5d8dc, #38465d);
   --plot: light-dark(#315aba, #8aaeff);
   --orange: light-dark(#d9572c, #ff8c61);
@@ -73,7 +75,13 @@ a, button {
 }
 a:hover, button:hover { color: var(--accent); }
 p a { font-weight: 510; }
-p a:hover, h3 a:hover, .footer a:hover, .contacts a:hover, .resources a:hover { text-decoration: underline; }
+main a, .footer a, .resources button, .copy {
+  transition: color .15s;
+  &:is(:hover, :focus-visible) {
+    color: var(--link-hover);
+    text-decoration: underline var(--link-underline) 1.5px;
+  }
+}
 button, input { font: inherit; }
 button {
   background: transparent;
@@ -336,7 +344,6 @@ pre { font-size: .9rem; white-space: pre-wrap; margin-bottom: 0; }
 
 /* Interactive research figures */
 .research-index { display: flex; gap: 12px 32px; flex-wrap: wrap; font-weight: 540; }
-.research-index a:hover, .related:hover { text-decoration: underline; }
 .experiment {
   display: grid;
   grid-template-columns: 41% 51%;
